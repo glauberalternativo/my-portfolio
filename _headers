@@ -1,8 +1,10 @@
+# Fontes nunca mudam: cache longo
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/img/*
-  Cache-Control: public, max-age=2592000
+# CSS, JS e imagens: o navegador confere se há versão nova a cada visita
 /assets/css/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /assets/js/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/img/*
+  Cache-Control: public, max-age=0, must-revalidate
