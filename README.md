@@ -39,7 +39,7 @@ Depois acesse http://localhost:8000
    - Build command: *(vazio)*
    - Build output directory: **/**
 4. Clique em **Save and Deploy**. O site fica disponível em `<projeto>.pages.dev` para conferir.
-5. Em **Custom domains**, adicione `www.glaubermoreira.com` e `glaubermoreira.com` (com o DNS do domínio na Cloudflare, os registros são criados automaticamente).
+5. Em **Custom domains**, adicione `glaubermoreira.com` (endereço principal) e `www.glaubermoreira.com`, e crie uma regra de redirecionamento 301 do www para o domínio sem www.
 6. Só cancele o plano do Framer depois que o domínio estiver abrindo pela Cloudflare.
 
 Daí em diante, todo `git push` na branch principal publica o site automaticamente.
