@@ -24,9 +24,19 @@
   var wordmark = document.querySelector('.wordmark');
   var ticking = false;
 
+  var lastY = window.scrollY || window.pageYOffset;
+  function setMenu(open) {
+    if (!menu || menu.classList.contains('open') === open) return;
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+  }
   function onScroll() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
+    /* menu: abre no topo e ao rolar para cima, fecha ao rolar para baixo */
+    var dy = y - lastY;
+    if (y <= 40) { setMenu(true); lastY = y; }
+    else if (Math.abs(dy) > 6) { setMenu(dy < 0); lastY = y; }
     var max = Math.max(1, root.scrollHeight - window.innerHeight);
     if (logo) logo.style.transform = 'rotate(' + (1000 * y / max).toFixed(2) + 'deg)';
     if (heroImg && !reduce) {
