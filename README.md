@@ -47,4 +47,5 @@ Daí em diante, todo `git push` na branch principal publica o site automaticamen
 
 - Google Analytics: G-FQ7YCLEDKT (o mesmo do site antigo).
 - As páginas PitStop e WEMOB estão com `noindex`, como no Framer. Para indexar, troque `content="noindex"` por `content="max-image-preview:large"` no `<head>` dessas páginas.
-- Próxima versão: efeito com as imagens da Visual Colection.
+- Hero: rastro de imagens (Visual Colection, `assets/img/trail-*.webp`) ao mover o mouse; desativado em telas de toque.
+- Telas grandes: o conteúdo fica numa faixa central de no máximo 1280px.

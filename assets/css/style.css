@@ -47,11 +47,13 @@ strong{font-weight:700}
 .wrap{width:100%;max-width:1400px;margin:0 auto}
 
 /* ---------- Animações de entrada ---------- */
-.reveal{opacity:.001;transform:translateY(var(--ry,20px));transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--rd,0s)}
+.reveal{opacity:.001;transform:translateY(var(--ry,20px));transition:opacity .7s var(--ease),transform .7s var(--ease),filter .9s var(--ease);transition-delay:var(--rd,0s)}
+.reveal.blur{filter:blur(14px)}
+.reveal.blur.in{filter:blur(0)}
 .reveal.in{opacity:1;transform:none}
 .reveal-sm{--ry:8px}
 .reveal-down{--ry:-20px}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal.blur{opacity:1;transform:none;filter:none;transition:none}}
 
 /* ---------- Header / Menu ---------- */
 .site-header{position:sticky;top:0;z-index:5;height:140px;display:flex;align-items:center;justify-content:center;padding:24px 0;pointer-events:none}
@@ -115,9 +117,14 @@ body.dark .menu-logo{color:#0ead68}
 .scroll-more{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-family:var(--inter);font-weight:500;font-size:16px;line-height:22.4px;letter-spacing:-.04em;color:#000}
 .scroll-more svg{width:18px;height:18px}
 
+.hero{position:relative}
+.trail-img{position:absolute;z-index:4;width:180px;aspect-ratio:1641/1943;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.86);transition:opacity .22s ease,transform .45s var(--ease),filter .7s ease;will-change:transform,opacity,filter}
+.trail-img.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.trail-img.out{opacity:0;filter:blur(14px);transform:translate(-50%,-50%) scale(.96);transition:opacity .75s ease,transform .75s ease,filter .75s ease}
+
 /* Projetos */
 .works{background:#fff}
-.works-inner{padding:80px;display:flex;flex-direction:column;gap:80px}
+.works-inner{max-width:1440px;margin:0 auto;padding:80px;display:flex;flex-direction:column;gap:80px}
 .works-row{display:flex;gap:10px}
 .work-card{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:24px;background:var(--bg);cursor:pointer}
 .work-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1241/810;isolation:isolate}
@@ -186,7 +193,7 @@ body.dark .footer,.footer.bordered{border-top:.67px solid rgba(255,255,255,.15)}
 .footer-social svg{width:24px;height:24px}
 .footer-social .ic-x{width:24px;height:19px;margin:2px}
 .footer-line{height:1px;background:rgba(255,255,255,.15);margin-top:24px}
-.wordmark-wrap{width:95%;perspective:500px}
+.wordmark-wrap{width:95%;max-width:1368px;perspective:500px}
 .wordmark{display:block;width:100%;aspect-ratio:1354/306;transform-origin:50% 100%;will-change:transform}
 .wordmark text{font-family:"Round8";font-style:italic;font-size:1000px;fill:#fff}
 
@@ -255,7 +262,7 @@ body.dark .footer,.footer.bordered{border-top:.67px solid rgba(255,255,255,.15)}
 /* =========================================================
    CASE: WEMOB / MEDIC MV (template claro)
    ========================================================= */
-.case-head{padding:40px 80px 80px;display:flex;flex-direction:column;gap:40px}
+.case-head{width:100%;max-width:1440px;margin:0 auto;padding:40px 80px 80px;display:flex;flex-direction:column;gap:40px}
 .case-top{display:flex;justify-content:space-between;align-items:center;gap:32px}
 .case-main{width:800px;max-width:100%;display:flex;flex-direction:column;gap:32px}
 .case-main h1{font-family:var(--display);font-weight:500;font-size:64px;line-height:76.8px;letter-spacing:-.06em;color:#000}
@@ -267,7 +274,7 @@ body.dark .footer,.footer.bordered{border-top:.67px solid rgba(255,255,255,.15)}
 .case-meta dd{font-size:16px;line-height:22.4px;letter-spacing:-.04em;color:#000}
 .case-hero{border-radius:12px;overflow:hidden;height:600px}
 .case-hero img{width:100%;height:100%;object-fit:cover}
-.case-sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:64px 80px;align-items:start}
+.case-sec{width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:64px 80px;align-items:start}
 .case-sec > .sec-title{position:sticky;top:36px}
 .case-body{grid-column:2 / span 3;display:flex;flex-direction:column;gap:32px}
 .case-body h2{font-family:var(--display);font-weight:500;font-size:32px;line-height:44.8px;letter-spacing:-.05em;color:#000}
@@ -451,6 +458,14 @@ body.dark .footer,.footer.bordered{border-top:.67px solid rgba(255,255,255,.15)}
 .ps-closing dt{font-weight:300;letter-spacing:.06em;color:rgba(250,250,250,.5);margin-top:24px}
 .ps-closing dt:first-child{margin-top:0}
 .ps-closing dd{font-weight:400;letter-spacing:-.02em;color:#fafafa;margin-top:11px}
+
+/* PitStop: conteúdo numa faixa central em telas grandes */
+@media (min-width:1200px){
+  .ps-hero,.ps-highlights,.ps-results,.ps-sec,.ps-process,.ps-ba,.ps-outcome,.ps-closing,.ps-old{padding-left:max(80px,calc((100% - 1280px) / 2));padding-right:max(80px,calc((100% - 1280px) / 2))}
+  .ps-fronts{padding-left:80px;padding-right:80px}
+  .ps-mockup img{max-width:1920px;margin:0 auto}
+  .ps-mockup{background:linear-gradient(180deg,#0a0c7d 0%,#100f66 50%,#110e4b 100%)}
+}
 
 /* PitStop: tablet */
 @media (max-width:1199px){

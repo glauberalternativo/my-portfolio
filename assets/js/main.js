@@ -59,9 +59,9 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
   /* elementos do topo animam logo ao carregar */
-  requestAnimationFrame(function () {
+  setTimeout(function () {
     document.querySelectorAll('.reveal.on-load').forEach(function (el) { el.classList.add('in'); });
-  });
+  }, 80);
 
   /* ---------- Experiências (acordeão) ---------- */
   document.querySelectorAll('.xp').forEach(function (xp) {
@@ -94,6 +94,33 @@
     })();
   } else if (cursor) {
     cursor.remove();
+  }
+
+  /* ---------- Rastro de imagens no hero (Visual Colection) ---------- */
+  var trailHost = document.querySelector('[data-trail]');
+  if (trailHost && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var srcs = trailHost.getAttribute('data-trail').split(',');
+    srcs.forEach(function (s) { var i = new Image(); i.src = s; });
+    var n = 0, lx = null, ly = null, STEP = 140;
+    var spawn = function (x, y) {
+      var img = document.createElement('img');
+      img.src = srcs[n++ % srcs.length];
+      img.className = 'trail-img';
+      img.alt = '';
+      img.style.left = x + 'px';
+      img.style.top = y + 'px';
+      trailHost.appendChild(img);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add('in'); }); });
+      setTimeout(function () { img.classList.add('out'); }, 650);
+      setTimeout(function () { img.remove(); }, 1500);
+    };
+    trailHost.addEventListener('mousemove', function (e) {
+      var r = trailHost.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      if (lx === null) { lx = x; ly = y; spawn(x, y); return; }
+      if (Math.hypot(x - lx, y - ly) >= STEP) { lx = x; ly = y; spawn(x, y); }
+    });
+    trailHost.addEventListener('mouseleave', function () { lx = null; ly = null; });
   }
 
   /* ---------- PitStop: etapas do processo ---------- */
